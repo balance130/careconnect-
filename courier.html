@@ -199,7 +199,7 @@ var me=get("cc_courier",null), shift=get("cc_shift",false), tab="new", openId=nu
 /* ---------- Демо-заказы ---------- */
 function demoOrders(){
  var base=Date.now(), mk=function(id,min,name,tel,addr,slot,comment,items){
-  var sub=items.reduce(function(s,i){return s+i.price*i.qty},0),del=sub>=200?0:15;
+  var sub=items.reduce(function(s,i){return s+i.price*i.qty},0),del=sub>=500?0:15;
   return {id:id,createdAt:base-min*60000,name:name,tel:tel,address:addr,slot:slot,comment:comment,items:items,delivery:del,total:sub+del,paid:true,status:"new"}};
  return [
   mk("1042",4,"Ирина","+373 777 12 345","ул. 25 Октября, 94, кв. 12","Как можно скорее","Домофон 12, 3 этаж",[{name:"Молоко",unit:"1 л",qty:2,price:24},{name:"Хлеб белый",unit:"500 г",qty:1,price:9},{name:"Яйца",unit:"10 шт.",qty:1,price:38},{name:"Торт «Медовик»",unit:"1 кг",qty:1,price:150}]),

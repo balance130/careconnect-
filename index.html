@@ -50,11 +50,73 @@ nav a:hover{color:var(--ink)}
 .strip b{color:#fff}
 
 /* hero */
-.hero{margin-top:20px;background:linear-gradient(135deg,var(--main) 0%,#0A4846 100%);color:#fff;border-radius:32px;padding:52px 48px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.hero{margin-top:20px;background:linear-gradient(135deg,var(--main) 0%,#0A4846 100%);color:#fff;border-radius:32px;padding:52px 48px;position:relative;overflow:visible;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
 .hero h1{font-size:clamp(32px,5vw,54px);line-height:1.05;letter-spacing:-.04em;font-weight:800;margin:0 0 14px;max-width:15ch}
 .hero h1 span{color:#9FF0DF}
 .hero p{margin:0 0 24px;color:#C9E6E1;max-width:46ch;font-size:18px}
-.search{display:flex;background:#fff;border-radius:16px;padding:6px;max-width:480px}
+.search{display:flex;background:#fff;border-radius:16px;padding:6px;max-width:480px;position:relative}
+.csearch{max-width:none;border:1px solid var(--line);margin-bottom:6px}
+.csearch button{background:var(--main);color:#fff;border:0;font-weight:700;border-radius:12px;padding:0 20px;min-height:44px}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;color:var(--ink);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.25);z-index:18;overflow:hidden;text-align:left}
+.sg{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer}
+.sg:hover,.sg.on{background:var(--soft)}
+.sg img{width:40px;height:40px;flex:none}
+.sg span{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.25}
+.sg small{display:block;color:var(--mut);font-weight:500;font-size:13px}
+.sg b{white-space:nowrap;font-size:15px}
+.sgp{display:none;font-style:normal;font-weight:700;color:var(--ink)}
+.sg button{background:var(--acc);color:#fff;border:0;border-radius:10px;min-width:44px;min-height:40px;font-weight:800;font-size:20px}
+.search .sall{display:block;width:100%;background:var(--soft);color:var(--main);border-radius:0;border:0;padding:12px;font-weight:800;color:var(--main);min-height:46px}
+.shint{padding:12px;font-size:14px;color:var(--mut)}
+.shint button{background:var(--tile);border:0;border-radius:99px;padding:6px 12px;margin:4px 4px 0 0;font-weight:600;color:var(--ink);min-height:36px}
+.clr{background:none;border:0;color:var(--acc2);font-weight:700;padding:4px 6px;min-height:36px}
+.carebtn{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:0 14px 0 6px;min-height:44px;font-weight:700;color:var(--ink)}
+.carebtn .aa{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tile);font-weight:800;font-size:15px}
+.carebtn[aria-pressed="true"]{background:var(--main);border-color:var(--main);color:#fff}
+.carebtn[aria-pressed="true"] .aa{background:#fff;color:var(--main)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.fc i{font-style:normal;font-size:30px;line-height:1;background:var(--soft);border-radius:14px;width:54px;height:54px;display:grid;place-items:center;flex:none}
+.fc b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:2px}
+.fc span{color:var(--mut);font-size:15px;display:block}
+.carego{margin-top:10px;background:var(--main);color:#fff;border:0;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
+/* ===== Режим «Забота» ===== */
+body.care{--mut:#3D4B4A;--line:#BFCFCC;font-size:19px;line-height:1.55}
+body.care *{animation:none!important}
+body.care .w{max-width:1000px}
+body.care h2{font-size:34px}
+body.care .hero h1{font-size:40px}
+body.care .hero p,body.care .fc span,body.care .faq p,body.care .steps span{font-size:19px}
+body.care .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+body.care .card{border-width:2px}
+body.care .card h3{font-size:21px}
+body.care .card small{font-size:17px}
+body.care .tile{height:170px}
+body.care .tile img{width:120px;height:120px}
+body.care .price{font-size:24px}
+body.care .price small{font-size:15px}
+body.care .add,body.care .go,body.care .more{min-height:60px;font-size:20px;border-radius:14px}
+body.care .qty button{width:56px;height:56px;font-size:24px}
+body.care .qty span{font-size:21px;min-width:36px}
+body.care .chip{min-height:52px;font-size:18px;padding:0 20px}
+body.care .cat{font-size:17px}
+body.care input,body.care textarea,body.care select{font-size:20px;padding:16px 14px}
+body.care label{font-size:17px}
+body.care .search input{font-size:19px}
+body.care .search button,body.care .csearch button{min-height:52px;font-size:18px}
+body.care .sg span,body.care .sg b{font-size:18px}
+body.care .sg img{width:52px;height:52px}
+body.care .line .nm{font-size:19px}
+body.care .line .sm,body.care .tot{font-size:17px}
+body.care .tot.big{font-size:24px}
+body.care .cartbtn,body.care .carebtn{min-height:50px;font-size:18px}
+body.care .callbar{font-size:17px;min-height:56px}
+body.care .callpill b{font-size:17px}
+body.care .toast{font-size:18px;padding:14px 20px}
+body.care .faq summary{font-size:19px;padding:20px 0}
+body.care .tools{font-size:16px}
+body.care .tools select{font-size:17px;padding:10px 12px;max-width:100%}
+body.care .tag{font-size:14px}
 .search input{flex:1;border:0;background:none;padding:12px 14px;color:var(--ink);min-width:0;font-size:16px}
 .search input::placeholder{color:#82918F}
 .search input:focus-visible{outline:none}
@@ -63,7 +125,7 @@ nav a:hover{color:var(--ink)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .badges span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
 .art{position:relative;height:300px}
-.blob{position:absolute;right:-30px;top:-20px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.08)}
+.blob{position:absolute;right:-10px;top:-16px;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.08)}
 .art span{position:absolute;background:#fff;border-radius:24px;width:96px;height:96px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:float 6s ease-in-out infinite}
 .art span:nth-child(2){left:20px;top:60px}
 .art span:nth-child(3){left:140px;top:6px;animation-delay:-1.5s}
@@ -115,7 +177,7 @@ h2{font-size:clamp(26px,3.6vw,36px);letter-spacing:-.035em;line-height:1.1;margi
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:44px;font-weight:600;flex:none;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;color:var(--mut);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;color:var(--mut);font-size:14px}
 .tools select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;display:flex;flex-direction:column;position:relative}
@@ -227,6 +289,22 @@ textarea{min-height:72px;resize:vertical}
  .callbar b{white-space:nowrap}
  .cb-go{background:#fff;color:var(--acc2);font-weight:800;border-radius:10px;padding:6px 12px;white-space:nowrap}
  .cartbtn{padding:0 14px}
+ .carebtn{padding:0 5px}
+ .carebtn .cl{display:none}
+ .feat{grid-template-columns:1fr;gap:10px}
+ .sg b{display:none}
+ .sgp{display:inline}
+ body.care .callbar{font-size:16px}
+ body.care .mbar{font-size:16px;padding:0 14px}
+ .mbar span{white-space:nowrap}
+ .fc{padding:14px}
+ .fc span{font-size:14px}
+ body.care{font-size:18px}
+ body.care .grid{grid-template-columns:1fr}
+ body.care .hero h1{font-size:34px}
+ body.care h2{font-size:28px}
+ body.care .logo span{font-size:18px}
+ body.care .cartbtn{font-size:16px;padding:0 12px}
  .hero{grid-template-columns:1fr;padding:30px 20px;border-radius:26px;margin-top:14px}
  .hero p{font-size:16px;margin-bottom:20px}
  .art{display:none}
@@ -260,9 +338,17 @@ textarea{min-height:72px;resize:vertical}
  footer{margin-top:48px}
  footer .w{flex-direction:column}
  .drawer{width:100%;height:100vh;height:100dvh}
- .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:25;background:var(--acc);color:#fff;border:0;border-radius:16px;min-height:56px;padding:0 18px;align-items:center;justify-content:space-between;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+ .mbar{display:flex;position:fixed;left:12px;right:12px;width:calc(100% - 24px);gap:10px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:25;background:var(--acc);color:#fff;border:0;border-radius:16px;min-height:56px;padding:0 18px;align-items:center;justify-content:space-between;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.28)}
  body.open .mbar{display:none}
  body.has-bar .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+@media (max-width:420px){
+ .cbt{font-size:0}
+ .cbt:before{content:"🛒";font-size:20px}
+ .cartbtn{padding:0 10px;gap:6px}
+ .logo{font-size:18px;gap:8px}
+ .logo svg{width:32px;height:32px}
+ .bar{gap:6px}
 }
 @media (max-width:360px){.grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -274,7 +360,8 @@ textarea{min-height:72px;resize:vertical}
 <a class="logo" href="#top" aria-label="CareConnect — на главную"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#0B5D5B"/><path d="M13 17.5c0-5.2 3.1-8.5 7-8.5s7 3.3 7 8.5" fill="none" stroke="#9FF0DF" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 19h21l-2.4 10.6a2.4 2.4 0 0 1-2.3 1.9H14.2a2.4 2.4 0 0 1-2.3-1.9z" fill="#fff"/><rect x="7.5" y="16" width="25" height="4.4" rx="2.2" fill="#FF5A3C"/><path d="M20 23.6c-1.2-1.5-3.7-1-3.7 1 0 1.8 3.7 4 3.7 4s3.7-2.2 3.7-4c0-2-2.5-2.5-3.7-1z" fill="#FF5A3C"/></svg><span>Care<em>Connect</em></span></a>
 <nav aria-label="Основное меню"><a href="#catalog">Каталог</a><a href="#sets">Наборы</a><a href="#how">Как заказать</a><a href="#faq">Вопросы</a></nav>
 <a class="callpill" id="telTop" href="#"><span class="ring" aria-hidden="true">📞</span><span><small>Заказ по телефону</small><b class="phoneText"></b></span></a>
-<button class="cartbtn" id="openCart" type="button" aria-label="Открыть корзину">Корзина <b id="cnt">0</b></button>
+<button class="carebtn" id="careBtn" type="button" aria-pressed="false" title="Режим «Забота»: крупный шрифт и большие кнопки"><span class="aa" aria-hidden="true">Aa</span><span class="cl">Забота</span></button>
+<button class="cartbtn" id="openCart" type="button" aria-label="Открыть корзину"><span class="cbt">Корзина</span> <b id="cnt">0</b></button>
 </div>
 <a class="callbar" id="callBar" href="#"><span class="ring" aria-hidden="true">📞</span><span class="cb-t">Закажите по телефону: <b class="phoneText"></b></span><span class="cb-go">Позвонить</span></a>
 </header>
@@ -286,8 +373,9 @@ textarea{min-height:72px;resize:vertical}
 <h1>Всё нужное — <span>домой</span> по Тирасполю</h1>
 <p>Продукты, свежая выпечка, аптека, канцелярия и товары для дома в одной корзине. Курьер привезёт заказ, оплата банковской картой.</p>
 <div class="search" role="search" id="searchForm">
-<input id="q" type="search" enterkeyhint="search" placeholder="Найти товар, например круассан" aria-label="Поиск товара" autocomplete="off">
+<input id="q" class="sinput" type="search" enterkeyhint="search" placeholder="Товар или лекарство, например «от температуры»" aria-label="Умный поиск товаров и лекарств" autocomplete="off" aria-controls="sugg" aria-expanded="false">
 <button type="button" id="searchBtn">Найти</button>
+<div class="sugg" id="sugg" hidden></div>
 </div>
 <div class="badges"><span>🚚 Доставка в день заказа</span><span>🥐 Выпечка каждое утро</span><span>💊 Аптечные товары</span></div>
 </div>
@@ -299,6 +387,11 @@ textarea{min-height:72px;resize:vertical}
 <div class="fact"><b id="freeF"></b><span>Бесплатная доставка</span></div>
 <div class="fact"><b>Только картой</b><span>Оплата банковской картой</span></div>
 <div class="fact"><b><a class="phoneLink phoneText" href="#"></a></b><span>Позвоните нам</span></div>
+</div>
+
+<div class="feat">
+<div class="fc"><i aria-hidden="true">🔎</i><div><b>Умный поиск</b><span>Умный поиск помогает быстрее находить нужные товары и лекарства. Понимает опечатки, неправильную раскладку и запросы вроде «от температуры» или «корм для кота».</span></div></div>
+<div class="fc"><i aria-hidden="true">👓</i><div><b>Режим «Забота»</b><span>Режим «Забота» увеличивает размер шрифта и делает элементы управления удобнее для пожилых пользователей.</span><button type="button" class="carego" id="careGo">Включить режим «Забота»</button></div></div>
 </div>
 
 <section id="cats-sec">
@@ -314,6 +407,7 @@ textarea{min-height:72px;resize:vertical}
 
 <section id="catalog">
 <h2>Каталог</h2>
+<div class="search csearch"><input id="q2" class="sinput" type="search" enterkeyhint="search" placeholder="Умный поиск по каталогу" aria-label="Умный поиск по каталогу" autocomplete="off"><button type="button" id="searchBtn2">Найти</button></div>
 <div class="catbar"><div class="chips" id="chips" role="group" aria-label="Категории"></div></div>
 <div class="tools"><span id="found"></span><label style="display:flex;align-items:center;gap:6px;font-weight:500">Сортировка <select id="sort" aria-label="Сортировка" style="width:auto"><option value="pop">популярные</option><option value="asc">сначала дешевле</option><option value="desc">сначала дороже</option></select></label></div>
 <div class="grid" id="grid"></div>
@@ -336,6 +430,8 @@ textarea{min-height:72px;resize:vertical}
 <div class="faq">
 <details><summary>Сколько стоит доставка?</summary><p id="faqShip"></p></details>
 <details><summary>Когда привезут заказ?</summary><p>Выберите интервал при оформлении. Заказы, оформленные до 18:00, обычно доставляем в тот же день.</p></details>
+<details><summary>Что такое режим «Забота»?</summary><p>Это режим для тех, кому трудно читать мелкий текст. Шрифт становится крупнее, кнопки больше, а товары показываются крупными карточками. Включается кнопкой «Aa Забота» вверху страницы, выключается ею же. Сайт запомнит выбор.</p></details>
+<details><summary>Как пользоваться умным поиском?</summary><p>Пишите, как говорите: «от температуры», «порез», «корм для кота», «к чаю». Поиск поймёт опечатки и даже текст, набранный в английской раскладке.</p></details>
 <details><summary>Можно ли заказать по телефону?</summary><p id="faqPhone"></p></details>
 <details><summary>Можно ли оплатить наличными?</summary><p>Нет, мы принимаем только оплату банковской картой.</p></details>
 <details><summary>Есть ли лекарства по рецепту?</summary><p>Нет. В разделе «Аптека» только товары без рецепта: перевязка, гигиена, витамины, термометры.</p></details>
@@ -370,7 +466,7 @@ var CONFIG={
  phoneHref:"+37300000000", /* номер для звонка, только цифры и + */
  email:"info@careconnect.md",
  currency:"руб. ПМР",
- freeFrom:200,             /* бесплатная доставка от этой суммы */
+ freeFrom:500,             /* бесплатная доставка от этой суммы */
  shipping:15,              /* стоимость доставки */
  orderEndpoint:"",         /* адрес, куда отправляется заказ (POST, JSON) */
  paymentUrl:""             /* страница оплаты картой платёжного провайдера */
@@ -652,24 +748,110 @@ $("setsBox").innerHTML=SETS.map(function(s,i){
  var sum=s.ids.reduce(function(a,id){return a+byId[id].p},0);
  return '<div class="set"><em aria-hidden="true">'+pic(s.i)+'</em><b>'+esc(s.n)+'</b><span>'+esc(s.d)+'</span><span><b style="font-size:17px">'+money(sum)+'</b></span><button type="button" data-set="'+i+'">Добавить набор</button></div>'}).join("");
 
+/* ===== Умный поиск =====
+   Понимает опечатки, неправильную раскладку (vjkjrj → молоко),
+   слова по смыслу (температура → термометр, порез → пластырь) и разделы. */
+var SYN=[
+ {w:["температура","жар","простуда","простыл","грипп","орви","заболел","болею","кашель","насморк"],ids:[50,52,135,51,49]},
+ {w:["порез","рана","ранка","царапина","ссадина","поранил","кровь","ожог"],ids:[47,48,54,49]},
+ {w:["лекарство","лекарства","таблетки","таблетка","аптека","медицина","аптечка","здоровье"],cat:"Аптека"},
+ {w:["витамин","витамины","иммунитет"],ids:[52,135,33,52]},
+ {w:["вирус","инфекция","микробы","дезинфекция"],ids:[51,49,54]},
+ {w:["зрение","читать","очки"],ids:[137,138]},
+ {w:["зубы","зуб","чистить"],ids:[81,136]},
+ {w:["ребенок","ребёнок","малыш","дети","детское","игрушка","игрушки"],cat:"Детям"},
+ {w:["школа","школьник","учеба","учёба","урок","первоклассник"],cat:"Канцелярия"},
+ {w:["кошка","кот","котенок","котёнок"],ids:[68,174,70]},
+ {w:["собака","пес","пёс","щенок"],ids:[69,169,175]},
+ {w:["питомец","животные","животное","зверь"],cat:"Для животных"},
+ {w:["день рождения","праздник","именины","юбилей","торт"],cat:"Торты"},
+ {w:["завтрак","утро"],ids:[2,4,7,6,30,18,82,29]},
+ {w:["уборка","убрать","чистота","мусор"],ids:[19,74,66,20,65]},
+ {w:["сладкое","сладости","десерт","к чаю"],cat:"Сладости"},
+ {w:["мясо","мясное","шашлык","барбекю","гриль"],cat:"Мясо"},
+ {w:["рыба","морепродукты"],cat:"Рыба и морепродукты"},
+ {w:["овощи","фрукты","ягоды","витаминки"],cat:"Овощи и фрукты"},
+ {w:["молочка","молочное","молочные"],cat:"Молочные"},
+ {w:["выпечка","булка","булочка","пирог","пирожки"],cat:"Хлеб и выпечка"},
+ {w:["крупа","крупы","бакалея"],cat:"Бакалея"},
+ {w:["пить","попить","напиток","жажда"],cat:"Напитки"},
+ {w:["свет","электричество","лампа"],ids:[73,67]}
+];
+var LAT="qwertyuiop[]asdfghjkl;'zxcvbnm,.`",CYR="йцукенгшщзхъфывапролджэячсмитьбюё";
+function fixLayout(s){var r="",c=0;for(var i=0;i<s.length;i++){var k=LAT.indexOf(s[i]);if(k>-1){r+=CYR[k];c++}else r+=s[i]}return c?r:s}
+function norm(s){return String(s).toLowerCase().replace(/ё/g,"е").replace(/[«»"().,!?:;\/-]/g," ").replace(/\s+/g," ").trim()}
+function dist(a,b){ /* расстояние Дамерау–Левенштейна */
+ var m=a.length,n=b.length;if(Math.abs(m-n)>2)return 9;var d=[];
+ for(var i=0;i<=m;i++){d[i]=[i]}for(var j=0;j<=n;j++)d[0][j]=j;
+ for(i=1;i<=m;i++)for(j=1;j<=n;j++){var c=a[i-1]===b[j-1]?0:1;
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+ return d[m][n];
+}
+function wordScore(q,w){ /* насколько слово запроса похоже на слово товара */
+ if(w===q)return 10;
+ if(w.indexOf(q)===0)return q.length>=2?8:0;
+ if(q.length>=4&&w.indexOf(q.slice(0,q.length-1))===0)return 6; /* окончание: «яблоко» → «яблоки» */
+ if(q.length>=4&&w.length>=4){var lim=(q.length>=6&&q[0]===w[0])?2:1,dd=dist(q,w.slice(0,Math.max(q.length,Math.min(w.length,q.length+1))));
+  if(dd<=lim)return 5;if(dist(q,w)<=lim)return 5}
+ return 0;
+}
+var IDX=null;
+function buildIndex(){IDX={};P.forEach(function(p){IDX[p.id]={w:norm(p.n+" "+p.u).split(" "),c:norm(p.c)}})}
+function smartSearch(raw){
+ if(!IDX)buildIndex();
+ var q=norm(raw),fixed=null;
+ if(!q)return null;
+ if(/[a-z]/.test(q)){var f=fixLayout(q);if(f!==q){fixed=f;q=f}}
+ var STOP={"для":1,"от":1,"к":1,"с":1,"и":1,"в":1,"на":1,"по":1,"мне":1,"нужно":1,"нужен":1,"нужна":1,"купить":1};
+ var words=q.split(" ").filter(function(w){return w.length>0&&!STOP[w]});
+ if(!words.length)words=q.split(" ");
+ var sc={};
+ function add(id,v){sc[id]=(sc[id]||0)+v}
+ /* 1. слова по смыслу */
+ var syn=[];
+ SYN.forEach(function(s){s.w.forEach(function(k){
+  var kn=norm(k);
+  if(q.indexOf(kn)>-1||words.some(function(w){return w.length>=4&&(kn.indexOf(w)===0||dist(w,kn)<=1)})){if(syn.indexOf(s)<0)syn.push(s)}})});
+ syn.forEach(function(s){
+  var exact=s.w.some(function(k){return words.indexOf(norm(k))>-1||norm(k)===q});
+  if(s.ids)s.ids.forEach(function(id,i){add(id,(exact?70:30)-i)});
+  if(s.cat)P.forEach(function(p){if(p.c===s.cat)add(p.id,18)})});
+ /* 2. название и раздел */
+ P.forEach(function(p){
+  var ix=IDX[p.id],total=0,all=true;
+  var pn=norm(p.n);
+  if(pn.indexOf(q)>-1&&(q.length>=4||(" "+pn+" ").indexOf(" "+q+" ")>-1))total+=40;
+  words.forEach(function(w){
+   var best=0;ix.w.forEach(function(x){var s=wordScore(w,x);if(s>best)best=s});
+   if(!best&&ix.c.indexOf(w)>-1&&w.length>=3)best=4;
+   if(!best)all=false;total+=best*3});
+  if(total&&(all||words.length===1))add(p.id,total);
+  else if(total>=24)add(p.id,total/2);
+ });
+ var ids=Object.keys(sc).map(Number).sort(function(a,b){return sc[b]-sc[a]});
+ return {ids:ids,score:sc,fixed:fixed};
+}
+
+var lastRes=null;
 function renderCatalog(){
  var ch=$("chips");
  document.querySelectorAll("#chips .chip").forEach(function(b){
   var on=b.dataset.cat===cat;b.setAttribute("aria-pressed",String(on));
   if(on&&ch.scrollWidth>ch.clientWidth){ch.scrollLeft=b.offsetLeft-ch.offsetLeft-(ch.clientWidth-b.offsetWidth)/2}});
- var q=query.toLowerCase();
- var list=P.filter(function(p){
-  var inCat=cat==="Все"||p.c===cat;
-  return inCat&&(!q||p.n.toLowerCase().indexOf(q)>-1||p.c.toLowerCase().indexOf(q)>-1)});
+ var res=query?smartSearch(query):null,list;
+ lastRes=res;
+ if(res){list=res.ids.map(function(id){return byId[id]}).filter(function(p){return cat==="Все"||p.c===cat})}
+ else list=P.filter(function(p){return cat==="Все"||p.c===cat});
  if(sort==="asc")list.sort(function(a,b){return a.p-b.p});
  else if(sort==="desc")list.sort(function(a,b){return b.p-a.p});
- else list.sort(function(a,b){return (b.t==="hit"?1:0)-(a.t==="hit"?1:0)});
- $("found").textContent="Товаров: "+list.length;
+ else if(!res)list.sort(function(a,b){return (b.t==="hit"?1:0)-(a.t==="hit"?1:0)});
+ $("found").innerHTML=res?('Найдено по запросу «'+esc(query)+'»: '+list.length+(res.fixed?' · искали «'+esc(res.fixed)+'»':'')+' <button type="button" class="clr" id="clrSearch">✕ сбросить</button>'):"Товаров: "+list.length;
  var rest=list.length-limit;
  $("moreBtn").hidden=rest<=0;
  $("moreBtn").textContent="Показать ещё · осталось "+Math.max(rest,0);
  list=list.slice(0,limit);
- $("grid").innerHTML=list.length?list.map(cardHtml).join(""):'<div class="none">Ничего не найдено. Измените запрос или выберите другой раздел.</div>';
+ $("grid").innerHTML=list.length?list.map(cardHtml).join(""):'<div class="none">Ничего не нашли'+(query?' по запросу «'+esc(query)+'»':'')+'. Попробуйте другое слово или позвоните нам: <a href="tel:'+esc(CONFIG.phoneHref)+'"><b>'+esc(CONFIG.phone)+'</b></a>, и мы подберём товар.</div>';
  $("pharmNote").hidden=cat!=="Аптека";
 }
 /* Обновляем только одну карточку, а не весь каталог: кнопка не исчезает из-под пальца */
@@ -734,7 +916,7 @@ function goCat(c){cat=c;limit=STEP;query="";$("q").value="";renderCatalog();$("c
 document.addEventListener("click",function(e){
  var b=e.target.closest&&e.target.closest("button");
  if(!b)return;
- if(b.dataset.id){hideKeyboard();change(+b.dataset.id,+b.dataset.d)}
+ if(b.dataset.id){if(b.closest("#sugg")){change(+b.dataset.id,+b.dataset.d);renderSugg();return}hideKeyboard();change(+b.dataset.id,+b.dataset.d)}
  else if(b.id==="moreBtn"){limit+=STEP;renderCatalog()}
  else if(b.dataset.cat){cat=b.dataset.cat;limit=STEP;renderCatalog()}
  else if(b.dataset.go){goCat(b.dataset.go)}
@@ -753,10 +935,63 @@ document.addEventListener("click",function(e){
 $("openCart").onclick=openCart;$("mbar").onclick=openCart;$("closeCart").onclick=closeCart;$("shade").onclick=closeCart;
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("open"))closeCart()});
 var qt;
-$("q").addEventListener("input",function(e){clearTimeout(qt);qt=setTimeout(function(){query=e.target.value.trim();cat="Все";limit=STEP;renderCatalog()},150)});
-function doSearch(){query=$("q").value.trim();cat="Все";limit=STEP;renderCatalog();hideKeyboard();$("catalog").scrollIntoView({behavior:"smooth"})}
+function setQuery(v,from){
+ query=v.trim();cat="Все";limit=STEP;
+ document.querySelectorAll(".sinput").forEach(function(i){if(i!==from)i.value=v});
+ renderCatalog();
+}
+document.querySelectorAll(".sinput").forEach(function(inp){
+ inp.addEventListener("input",function(){clearTimeout(qt);qt=setTimeout(function(){setQuery(inp.value,inp);if(inp.id==="q")renderSugg()},150)});
+});
+var POPULAR=["от температуры","молоко","торт","корм для кота","витамины","хлеб","к чаю","порез"];
+var sugIdx=-1;
+function renderSugg(){
+ var box=$("sugg"),v=$("q").value.trim();
+ if(document.activeElement!==$("q")){box.hidden=true;$("q").setAttribute("aria-expanded","false");return}
+ if(!v){box.innerHTML='<div class="shint">Популярные запросы:<br>'+POPULAR.map(function(w){return '<button type="button" data-pop="'+esc(w)+'">'+esc(w)+'</button>'}).join("")+'</div>'}
+ else{
+  var r=smartSearch(v),top=r?r.ids.slice(0,5):[];
+  box.innerHTML=(r&&r.fixed?'<div class="shint">Ищем «'+esc(r.fixed)+'»</div>':'')
+   +(top.length?top.map(function(id,i){var p=byId[id];return '<div class="sg'+(i===sugIdx?' on':'')+'" data-sg="'+id+'" role="option">'+pic(p.i)+'<span>'+esc(p.n)+'<small>'+esc(p.u)+' · '+esc(p.c)+'<em class="sgp"> · '+money(p.p)+'</em></small></span><b>'+money(p.p)+'</b><button type="button" data-id="'+id+'" data-d="1" aria-label="В корзину: '+esc(p.n)+'">+</button></div>'}).join("")
+     +'<button type="button" class="sall" id="sAll">Показать все: '+r.ids.length+' →</button>'
+    :'<div class="shint">Ничего не нашли. Попробуйте другое слово или позвоните нам: '+esc(CONFIG.phone)+'</div>');
+ }
+ box.hidden=false;$("q").setAttribute("aria-expanded","true");
+}
+$("q").addEventListener("focus",function(){sugIdx=-1;renderSugg()});
+$("q").addEventListener("blur",function(){setTimeout(function(){if(document.activeElement!==$("q")){$("sugg").hidden=true;$("q").setAttribute("aria-expanded","false")}},200)});
+/* нажатия внутри подсказок не должны закрывать список */
+$("sugg").addEventListener("mousedown",function(e){e.preventDefault()});
+$("sugg").addEventListener("click",function(e){
+ var t=e.target;
+ if(t.closest("[data-pop]")){var w=t.closest("[data-pop]").dataset.pop;$("q").value=w;setQuery(w,$("q"));renderSugg();return}
+ if(t.closest("#sAll")){doSearch();return}
+ if(t.closest("button"))return; /* кнопка «+» обрабатывается общим обработчиком */
+ var row=t.closest("[data-sg]");if(row){change(+row.dataset.sg,1);renderSugg()}
+});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#clrSearch")){setQuery("",null);document.querySelectorAll(".sinput").forEach(function(i){i.value=""})}});
+function doSearch(){setQuery($("q").value,$("q"));$("sugg").hidden=true;hideKeyboard();$("catalog").scrollIntoView({behavior:"smooth"})}
 $("searchBtn").addEventListener("click",doSearch);
-$("q").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();doSearch()}});
+$("q").addEventListener("keydown",function(e){
+ var rows=document.querySelectorAll("#sugg [data-sg]");
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!rows.length)return;e.preventDefault();sugIdx=(sugIdx+(e.key==="ArrowDown"?1:-1)+rows.length)%rows.length;renderSugg();return}
+ if(e.key==="Escape"){$("sugg").hidden=true;return}
+ if(e.key==="Enter"){e.preventDefault();if(sugIdx>-1&&rows[sugIdx]){change(+rows[sugIdx].dataset.sg,1);renderSugg()}else doSearch()}
+});
+$("searchBtn2").addEventListener("click",function(){setQuery($("q2").value,$("q2"));$("q2").blur()});
+$("q2").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();setQuery($("q2").value,$("q2"));$("q2").blur()}});
+/* Режим «Забота» */
+function setCare(on,quiet){
+ document.body.classList.toggle("care",on);
+ $("careBtn").setAttribute("aria-pressed",String(on));
+ $("careGo").textContent=on?"Выключить режим «Забота»":"Включить режим «Забота»";
+ try{localStorage.setItem("careconnect_care",on?"1":"0")}catch(e){}
+ setHH();
+ if(!quiet)toast(on?"Режим «Забота» включён: крупный шрифт и большие кнопки":"Режим «Забота» выключен");
+}
+$("careBtn").addEventListener("click",function(){setCare(!document.body.classList.contains("care"))});
+$("careGo").addEventListener("click",function(){setCare(!document.body.classList.contains("care"))});
+try{if(localStorage.getItem("careconnect_care")==="1")setCare(true,true)}catch(e){}
 $("sort").addEventListener("change",function(e){sort=e.target.value;limit=STEP;renderCatalog()});
 /* корзина могла измениться в другой вкладке */
 window.addEventListener("storage",function(e){if(e.key==="careconnect_cart"){load();renderCatalog();renderCart()}});
